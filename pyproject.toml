@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memorylint"
+version = "0.1.0"
+description = "Zero-dependency deterministic antivirus, cryptographic provenance ledger, and runtime Write-Gate firewall for persistent AI agent memory (Mem0, Zep, LangMem, SQLite, .cursorrules, CLAUDE.md, AGENTS.md)."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [{name = "Naufal Andya Faiz", email = "andyadfaiz@gmail.com"}]
+keywords = [
+    "ai-security",
+    "agent-security",
+    "memory-poisoning",
+    "cursorrules",
+    "mem0",
+    "zep",
+    "sarif",
+    "appsec",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+memorylint = "memorylint.interfaces.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/naufalandya/memorylint"
+Repository = "https://github.com/naufalandya/memorylint"
+Issues = "https://github.com/naufalandya/memorylint/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "error",
+    "ignore::pytest.PytestDeprecationWarning:pytest_asyncio",
+]
